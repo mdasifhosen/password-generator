@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="rubik bg-gradient-to-br from-[#799851] to-[#3E7EB5] min-h-screen flex items-center justify-center">
+
+  <div class="bg-white/10 backdrop-blur-lg shadow-2xl rounded-2xl p-6 w-[350px] text-white">
+    <h1 class="text-2xl font-bold text-center mb-4">🔐 Password Generator</h1>
+
+    <!-- Output -->
+    <div class="flex items-center bg-white/20 rounded-lg overflow-hidden mb-4">
+      <input id="password" type="text" readonly class="w-full p-2 bg-transparent outline-none text-white">
+      <button onclick="copyPassword()" class="bg-indigo-500 px-3 py-2 hover:bg-indigo-600">Copy</button>
+    </div>
+
+    <!-- Length -->
+    <div class="mb-4">
+      <label class="text-sm">Length: <span id="lengthValue">12</span></label>
+      <input id="length" type="range" min="6" max="32" value="12" class="w-full">
+    </div>
+
+    <!-- Options -->
+    <div class="space-y-2 mb-4">
+      <label class="flex justify-between">
+        <span>Uppercase</span>
+        <input type="checkbox" id="uppercase" checked>
+      </label>
+      <label class="flex justify-between">
+        <span>Lowercase</span>
+        <input type="checkbox" id="lowercase" checked>
+      </label>
+      <label class="flex justify-between">
+        <span>Numbers</span>
+        <input type="checkbox" id="numbers" checked>
+      </label>
+      <label class="flex justify-between">
+        <span>Symbols</span>
+        <input type="checkbox" id="symbols">
+      </label>
+    </div>
+
+    <!-- Button -->
+    <button onclick="generatePassword()" class="w-full bg-gradient-to-r from-pink-500 to-indigo-500 py-2 rounded-lg font-bold hover:scale-105 transition">
+      Generate Password
+    </button>
+
+    <!-- Strength -->
+    <div class="mt-4">
+      <p class="text-sm">Strength:</p>
+      <div class="w-full bg-white/20 h-2 rounded">
+        <div id="strengthBar" class="h-2 rounded bg-green-400" style="width: 50%"></div>
+      </div>
+    </div>
+  </div>
+ <script src="./password.js"></script>
+</body>
+</html>
